@@ -1,0 +1,13 @@
+{
+  "name": "yaga/ticket-app-twig",
+  "description": "Ticket Management App with Twig",
+  "require": {
+    "twig/twig": "^3.0",
+    "vlucas/phpdotenv": "^5.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "TicketApp\\": "src/"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Dashboard - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 flex flex-col">
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-1440 mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">TicketFlow</h1>
+                    <nav class="ml-8 flex space-x-4">
+                        <a href="/dashboard.php" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Dashboard</a>
+                        <a href="/tickets.php" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Tickets</a>
+                    </nav>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-700">Welcome, {{ user.name }}</span>
+                    <a href="/api/logout.php" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-md text-sm font-medium">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="flex-1 py-8">
+        <div class="max-w-1440 mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+                <p class="text-gray-600 mt-2">Overview of your support tickets</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Total Tickets</h3>
+                    <p class="text-3xl font-bold text-gray-900">{{ stats.total }}</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Open</h3>
+                    <p class="text-3xl font-bold text-green-600">{{ stats.open }}</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">In Progress</h3>
+                    <p class="text-3xl font-bold text-yellow-600">{{ stats.in_progress }}</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Closed</h3>
+                    <p class="text-3xl font-bold text-gray-600">{{ stats.closed }}</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="/tickets.php" class="block p-6 border-2 border-dashed border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors group">
+                        <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600 mb-2">
+                            Manage Tickets
+                        </h3>
+                        <p class="text-gray-600">View, create, and manage all support tickets</p>
+                        <div class="text-blue-500 font-semibold mt-2 group-hover:translate-x-1 transition-transform">
+                            Go to Tickets →
+                        </div>
+                    </a>
+                    
+                    <a href="/tickets.php" class="block p-6 border-2 border-dashed border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors group">
+                        <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600 mb-2">
+                            Create New Ticket
+                        </h3>
+                        <p class="text-gray-600">Start a new support request</p>
+                        <div class="text-blue-500 font-semibold mt-2 group-hover:translate-x-1 transition-transform">
+                            Create Ticket →
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+{% if flash.message %}
+    <div data-flash="{{ flash.message }}" data-type="{{ flash.type }}"></div>
+{% endif %}
+{% endblock %}

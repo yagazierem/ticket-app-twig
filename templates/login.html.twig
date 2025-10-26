@@ -1,0 +1,83 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Login - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+        <h2 class="mt-6 text-center text-3xl font-bold text-gray-900">
+            Welcome Back
+        </h2>
+        <p class="mt-2 text-center text-sm text-gray-600">
+            Sign in to your TicketFlow account
+        </p>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+            <form method="POST" action="/api/login.php" class="space-y-6">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">
+                        Email Address
+                    </label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value="{{ old.email }}"
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 {{ errors.email ? 'border-red-500' }}"
+                        placeholder="Enter your email"
+                    >
+                    {% if errors.email %}
+                        <p class="mt-1 text-sm text-red-600">{{ errors.email }}</p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">
+                        Password
+                    </label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 {{ errors.password ? 'border-red-500' }}"
+                        placeholder="Enter your password"
+                    >
+                    {% if errors.password %}
+                        <p class="mt-1 text-sm text-red-600">{{ errors.password }}</p>
+                    {% endif %}
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-500 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                >
+                    Sign In
+                </button>
+            </form>
+
+            <div class="mt-6">
+                <p class="text-center text-sm text-gray-600">
+                    Don't have an account?
+                    <a href="/signup.php" class="font-medium text-blue-600 hover:text-blue-500 ml-1">
+                        Sign up here
+                    </a>
+                </p>
+            </div>
+
+            <div class="mt-6 p-4 bg-gray-50 rounded-md">
+                <p class="text-sm text-gray-600 text-center">
+                    <strong>Test Credentials:</strong><br />
+                    Email: demo@example.com<br />
+                    Password: password
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if flash.message %}
+    <div data-flash="{{ flash.message }}" data-type="{{ flash.type }}"></div>
+{% endif %}
+{% endblock %}
